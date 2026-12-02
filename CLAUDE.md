@@ -15,8 +15,9 @@ Studio Dock » ; design system : Night Navy.
 
 ## Code
 
-- Garder le contrat de Studio Dock : `backend/launcher.py` et `backend/studiodock_ia.py` ne se modifient pas,
-  `/health` non plus ; les tests de `tests/test_contrat.py` doivent toujours passer.
+- Garder le contrat de Studio Dock : `backend/launcher.py` et `/health` ne se modifient pas ; les tests de
+  `tests/test_contrat.py` doivent toujours passer. `studiodock_ia` vient du paquet partagé `studiodock-contrat`
+  (mis à jour par le workflow « Mises à jour de la suite ») : ne pas le recopier dans l'app.
 - Interface : classes et jetons Night Navy, en-tête `nn-appbar`, titre `nn-page-head`. Seule l'icône a sa couleur.
 - Ne jamais afficher ni journaliser la clé d'IA.
 
