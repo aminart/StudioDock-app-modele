@@ -2,6 +2,11 @@
 
 ## [Non publié]
 
+### Sécurité
+
+- Un site ouvert dans le navigateur ne peut plus envoyer de requêtes à l'app ni lire ses données : seules l'interface
+  de l'app et Studio Dock sont acceptés (`backend/securite.py`, le même module que dans Studio Dock).
+
 ### Modifié
 
 - `studiodock_ia` n'est plus copié dans l'app : il vient du paquet partagé `studiodock-contrat` (Studio Dock).
