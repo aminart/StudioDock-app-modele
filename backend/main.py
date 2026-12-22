@@ -6,10 +6,12 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+import securite
 import studiodock_ia
 from app_info import APP_ID, APP_NAME, VERSION, dossier_interface
 
 app = FastAPI(title=APP_NAME, version=VERSION)
+securite.proteger(app, APP_NAME)  # refuse les requêtes venues d'autres sites ; à garder
 
 
 @app.get("/health")

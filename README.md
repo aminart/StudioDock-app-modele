@@ -7,6 +7,8 @@ Point de départ d'une nouvelle app de la suite (SpecGen, AuditErgo, DocAnalyser
 - **le contrat de Studio Dock** : lancement avec `--port` et `--no-browser`, réponse sur `/health`, arrêt propre ;
   l'app se lance, s'affiche et s'arrête depuis le portail sans rien ajouter ;
 - **le modèle d'IA de Studio Dock** : l'app lit celui que l'équipe a réglé dans Réglages › Modèles d'IA ;
+- **la protection de l'app** : un site ouvert dans le navigateur ne peut ni lire ses données ni agir à la place de
+  l'utilisateur (`backend/securite.py`) ;
 - **la fabrication du .exe** (PyInstaller) et une icône provisoire dans le style de la suite.
 
 Une petite page d'exemple (« Analyser un texte ») montre les composants en action : remplacez-la par votre app.
@@ -48,6 +50,8 @@ l'interface s'affiche tout de suite. Sur Mac : `python backend/launcher.py --no-
   utilisez les classes du design system (`bg-surface`, `text-ink`, `text-accent`, `nn-btn`, `nn-card`…) plutôt que
   des couleurs écrites en dur.
 - **API** : `backend/main.py`, sous `/api/…`. Ne touchez pas à `/health`.
+- **Sécurité** : gardez `securite.proteger(app, APP_NAME)` et n'ajoutez pas de `CORSMiddleware`. Dans les tests, écrivez
+  `TestClient(app, base_url="http://127.0.0.1")`, sinon toutes les requêtes sont refusées (403).
 - **IA** : `studiodock_ia.pour_app(APP_ID)` (paquet partagé `studiodock-contrat`, dans `backend/requirements.txt`) donne la connexion et le modèle réglés dans Studio Dock (exemple :
   route `/api/ia`). Ne recopiez jamais la clé dans l'interface ni dans un journal.
 - **Tests** : `python -m pytest`. Ceux de `tests/test_contrat.py` vérifient le contrat de Studio Dock : ils doivent
@@ -95,11 +99,12 @@ Ne créez pas le tag ni la release à la main. En secours : onglet *Actions › 
 | `backend/app_info.py` | Identité de l'app : le seul fichier à adapter (ou `scripts/renommer.py`). |
 | `backend/launcher.py` | Point d'entrée de l'exe : contrat de Studio Dock. À ne pas modifier. |
 | `backend/main.py` | Serveur : `/health`, votre API, l'interface compilée. |
+| `backend/securite.py` | Protection contre les autres sites, commune à la suite. À ne pas modifier. |
 | `frontend/` | Interface React + Tailwind avec Night Navy (`night-navy` dans `package.json`). |
 | `icone/` | Icône de l'app : SVG, petite version, `.ico`. |
 | `app.spec`, `build_exe.bat`, `build_exe_mac.sh` | Fabrication de l'exe. |
 | `scripts/` | Renommer l'app, changer de version, fabriquer les icônes. |
-| `tests/` | Tests du contrat et de l'API d'exemple. |
+| `tests/` | Tests du contrat, de la protection et de l'API d'exemple. |
 | `.github/workflows/` | Tests à chaque push ; release et exe à la fusion d'une nouvelle version. |
 | `CLAUDE.md` | Règles pour Claude quand il travaille sur l'app (versions, PR). |
 

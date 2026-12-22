@@ -19,6 +19,8 @@ Studio Dock » ; design system : Night Navy.
   `tests/test_contrat.py` doivent toujours passer. `studiodock_ia` vient du paquet partagé `studiodock-contrat`
   (mis à jour par le workflow « Mises à jour de la suite ») : ne pas le recopier dans l'app.
 - Interface : classes et jetons Night Navy, en-tête `nn-appbar`, titre `nn-page-head`. Seule l'icône a sa couleur.
+- Garder `securite.proteger(app, APP_NAME)` et `backend/securite.py` tel quel ; pas de `CORSMiddleware`, écoute sur
+  `127.0.0.1` seulement. Tests : `TestClient(app, base_url="http://127.0.0.1")`.
 - Ne jamais afficher ni journaliser la clé d'IA.
 
 ## PR
